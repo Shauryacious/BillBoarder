@@ -60,7 +60,7 @@ export default function HomeScreen() {
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
       headerImage={
         <Image
-          source={require("@/assets/images/partial-react-logo.png")}
+          source={require("@/assets/images/nitrr.png")}
           style={styles.reactLogo}
         />
       }
@@ -77,15 +77,17 @@ export default function HomeScreen() {
         {imageUri && (
           <View style={styles.previewContainer}>
             <Image source={{ uri: imageUri }} style={styles.previewImage} />
-            {location && timestamp ? (
-              <>
-                <ThemedText>Latitude: {location.latitude}</ThemedText>
-                <ThemedText>Longitude: {location.longitude}</ThemedText>
-                <ThemedText>Timestamp: {timestamp}</ThemedText>
-              </>
-            ) : (
-              <Text>Fetching location and timestamp...</Text>
-            )}
+            <View>
+              {location && timestamp ? (
+                <>
+                  <ThemedText>Latitude: {location.latitude}</ThemedText>
+                  <ThemedText>Longitude: {location.longitude}</ThemedText>
+                  <ThemedText>Timestamp: {timestamp}</ThemedText>
+                </>
+              ) : (
+                <Text>Fetching location and timestamp...</Text>
+              )}
+            </View>
             <Button title="Send to Backend" onPress={sendToBackend} />
           </View>
         )}
@@ -107,6 +109,7 @@ const styles = StyleSheet.create({
   previewContainer: {
     alignItems: "center",
     marginTop: 16,
+    gap: 16,
   },
   previewImage: {
     width: 200,
@@ -114,8 +117,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   reactLogo: {
-    height: 178,
-    width: 290,
+    height: 278,
+    width: 490,
     bottom: 0,
     left: 0,
     position: "absolute",
