@@ -103,4 +103,4 @@ def process_image():
     return jsonify({"image": img_base64, "size": min_key})
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0',port=5000)
